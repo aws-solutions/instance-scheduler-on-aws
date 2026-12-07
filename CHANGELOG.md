@@ -4,6 +4,21 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [v3.2.16] - 2026-12-08
+
+### Security
+
+- Patched the cross-spawn, glob, and minimatch npm package vulnerabilities.
+- Patched the filelock Python package vulnerabilities.
+- Updated the following dependencies versions:
+  - aws-cdk-lib and its alpha modules 2.273.0 → 2.278.0
+  - aws-cdk 2.1141.0 → 2.1149.0
+  - cross-spawn 7.0.6 → 7.1.2
+  - filelock 4.2.4 → 4.3.3
+  - glob 7.2.3 and 14.0.4 → 14.0.7 and 14.0.8
+  - minimatch 11.0.6 → 11.0.10
+  - rimraf 3.0.2 → 6.1.4
+
 ## [v3.2.15] - 2026-11-12
 
 ### Security

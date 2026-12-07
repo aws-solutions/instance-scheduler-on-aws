@@ -16,7 +16,7 @@ import {
 import { PythonProject } from "projen/lib/python";
 
 function main() {
-  new InstanceScheduler({ version: "3.2.15", cdkVersion: "2.273.0" }).synth();
+  new InstanceScheduler({ version: "3.2.16", cdkVersion: "2.278.0" }).synth();
 }
 
 interface InstanceSchedulerProps {
@@ -162,10 +162,18 @@ class InstanceScheduler extends AwsCdkTypeScriptApp {
     this.overrideVersion(props.version);
     // cdk deps should lock to the same version as cdk itself, so they must be specified separately
     this.addDeps(...this.getCdkDeps(props.cdkVersion));
-    // force patched glob (DoS fix in 14.0.2) and minimatch (DoS fix in 11.0.1) where upstream still pins vulnerable majors
+    // force patched glob (fixes in 14.0.2 and 14.0.6) and minimatch (fixes in 11.0.1, 11.0.7, and 11.0.8).
+    // Upstream dependency ranges still allow the vulnerable versions.
+    // Each key covers whole major versions, and only the value sets the patched floor.
+    // npm 10 (the CodeBuild version) skips an override for some dependents when the key ends
+    // just below the resolved version, such as "minimatch@>=7.0.0 <11.0.8", and then npm ci fails.
+    // eslint 8 gets rimraf 3 through file-entry-cache and flat-cache. rimraf 3 needs glob 7,
+    // and glob 7 has no fix for CVE-2026-144291. rimraf 6.1.4 uses glob 14 and keeps the
+    // sync API that flat-cache calls.
     this.package.addField("overrides", {
-      "glob@>=9.0.0 <14.0.2": "^14.0.2",
-      "minimatch@>=7.0.0 <11.0.1": "^11.0.1",
+      "glob@>=9.0.0 <15": "^14.0.6",
+      "minimatch@>=7.0.0 <12": "^11.0.8",
+      "rimraf@>=2.0.0 <7": "^6.1.4",
     });
     this.addTestTasks();
     this.addTypescriptFiles("global.d.ts");
