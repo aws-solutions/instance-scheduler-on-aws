@@ -34,6 +34,7 @@ graceful-fs under the ISC license.
 ignore under the MIT license.
 is-fullwidth-code-point under the MIT license.
 json-schema-traverse under the MIT license.
+json-source-map under the MIT license.
 jsonfile under the MIT license.
 jsonschema under the MIT license.
 lodash.truncate under the MIT license.

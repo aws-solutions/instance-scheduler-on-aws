@@ -2420,7 +2420,7 @@ fields @timestamp, resource, decision, reason, action_taken, action_info
           "Fn::Join": [
             "",
             [
-              "{"start":"-P7D","periodOverride":"inherit","widgets":[{"type":"text","width":24,"height":1,"x":0,"y":0,"properties":{"markdown":"# Overview"}},{"type":"metric","width":6,"height":4,"x":0,"y":1,"properties":{"view":"singleValue","title":"Controlled EC2 Instances","region":"",
+              "{"start":"-P7D","periodOverride":"inherit","widgets":[{"type":"text","width":24,"height":1,"x":0,"y":0,"properties":{"markdown":"# Overview","background":"transparent"}},{"type":"metric","width":6,"height":4,"x":0,"y":1,"properties":{"view":"singleValue","title":"Controlled EC2 Instances","region":"",
               {
                 "Ref": "AWS::Region",
               },
@@ -2710,7 +2710,7 @@ fields @timestamp, resource, decision, reason, action_taken, action_info
               {
                 "Ref": "SchedulerFrequency",
               },
-              " / 60","period":2592000}]],"yAxis":{},"legend":{"position":"right"},"setPeriodToTimeRange":true,"stat":"Sum"}},{"type":"text","width":24,"height":1,"x":0,"y":13,"properties":{"markdown":"# Running Resources"}},{"type":"metric","width":24,"height":6,"x":0,"y":14,"properties":{"view":"timeSeries","title":"Running Resources","region":"",
+              " / 60","period":2592000}]],"yAxis":{},"legend":{"position":"right"},"setPeriodToTimeRange":true,"stat":"Sum"}},{"type":"text","width":24,"height":1,"x":0,"y":13,"properties":{"markdown":"# Running Resources","background":"transparent"}},{"type":"metric","width":24,"height":6,"x":0,"y":14,"properties":{"view":"timeSeries","title":"Running Resources","region":"",
               {
                 "Ref": "AWS::Region",
               },
@@ -2812,7 +2812,7 @@ fields @timestamp, resource, decision, reason, action_taken, action_info
                   },
                 ],
               },
-              ")"}]],"yAxis":{"left":{"showUnits":false,"min":0}},"legend":{"position":"bottom"}}},{"type":"text","width":24,"height":1,"x":0,"y":26,"properties":{"markdown":"# Lambda"}},{"type":"metric","width":12,"height":6,"x":0,"y":27,"properties":{"view":"timeSeries","title":"Lambda Duration (P99)","region":"",
+              ")"}]],"yAxis":{"left":{"showUnits":false,"min":0}},"legend":{"position":"bottom"}}},{"type":"text","width":24,"height":1,"x":0,"y":26,"properties":{"markdown":"# Lambda","background":"transparent"}},{"type":"metric","width":12,"height":6,"x":0,"y":27,"properties":{"view":"timeSeries","title":"Lambda Duration (P99)","region":"",
               {
                 "Ref": "AWS::Region",
               },

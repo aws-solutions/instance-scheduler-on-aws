@@ -105,6 +105,7 @@ buckets for access to assets within the region, such as Lambda code. You will ne
 - AWS CLI v2
 - Node.js 22
 - docker
+- Python 3.12 with Poetry 2, installed with `python -m pip install "poetry>=2,<3"`
 - Two S3 buckets (minimum): 1 global and 1 for each region where you will deploy.
 
 #### Step 1 - Download from GitHub
@@ -166,8 +167,9 @@ Ex. https://mybucket.s3.amazonaws.com/instance-scheduler-on-aws/v1.5.0.mybuild/i
 - AWS CLI v2
 - Node.js 22
 - docker
-- Python 3.10
+- Python 3.12 and 3.13
 - tox
+- Poetry 2, installed with `python -m pip install "poetry>=2,<3"`
 
 ### Running Tests Locally
 
